@@ -1,0 +1,45 @@
+[package]
+name = "appdimens"
+version = "3.3.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Responsive sizes for any Rust interface: write 16 once and get the right size on phones, desktops, TVs, watches and microcontrollers."
+authors = ["Jean Bodenberg"]
+license = "Apache-2.0"
+repository = "https://github.com/bodenberg/appdimens-rust"
+documentation = "https://docs.rs/appdimens"
+readme = "README.md"
+keywords = ["responsive", "gui", "layout", "dpi", "scaling"]
+categories = ["gui", "embedded", "no-std", "game-development"]
+include = ["src/**", "examples/tour.rs", "examples/strategies.json", "benches/**", "docs/**", "README.md", "CHANGELOG.md", "LICENSE", "LLMS.txt"]
+
+[features]
+default = ["std", "custom"]
+# Uses the math functions of the standard library.
+std = []
+# Math functions for targets without the standard library. Ignored when `std` is on.
+libm = ["dep:libm"]
+# Custom strategies: settings, text formulas and JSON. Needs an allocator and pointer-sized atomics.
+custom = []
+
+[dependencies]
+libm = { version = "0.2", optional = true }
+
+[[bench]]
+name = "speed"
+harness = false
+
+[[example]]
+name = "tour"
+required-features = ["custom"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[workspace]
+members = ["conformance"]
+exclude = ["examples/gallery", "examples/integrations"]

@@ -1,0 +1,13 @@
+# appdimens (Rust)
+
+> AppDimens for Rust 1.82+. Responsive sizes for any toolkit (egui, iced, Slint, Bevy, winit, microcontrollers): `Dimens::new(Metrics::new(w, h)).sdp(16.0)`. No mandatory dependencies, no unsafe, `no_std` with `default-features = false, features = ["libm"]`. Crate `appdimens`, version 3.3.0, not on crates.io yet: use the git dependency.
+
+- [README](README.md): install, names, resize, units, custom strategies
+- [Integrations](docs/INTEGRATIONS.md): egui, iced, Slint, Bevy, winit, microcontrollers
+- [Custom strategies](docs/CUSTOM.md): code, text formulas, JSON
+- [Skill](skills/appdimens-rust/SKILL.md)
+- [Hub](https://github.com/bodenberg/appdimens) · [Theory](https://github.com/bodenberg/appdimens/blob/main/DOCS/THEORY.md)
+
+Methods: `<strategy><s|h|w><dp|sp|em>` with an optional `_px`, such as `sdp`, `asdp`, `logssp_px`. Flags `a` `i` and inverters `Ph` `Lh` `Pw` `Lw` exist only in `token!(hdpaLw)` with `d.resolve(16.0, TOKEN)`, or in text with `d.dimen("16hdpaLw")`.
+
+Formulas: reference 300 × 533; `sdp = v·sw/300`; auto `v·(d≤480 ? d/300 : 1.6 + 0.4·ln(1+(d−480)/300))`; `a` flag scaled `v·(1+(sw−300)(1/300 + k·ln(AR/1.78)))`, others `×(1 + k·ln(AR/1.78))`, k = 0.08/30.

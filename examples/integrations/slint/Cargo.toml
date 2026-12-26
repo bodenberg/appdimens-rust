@@ -1,0 +1,12 @@
+[package]
+name = "appdimens-with-slint"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+appdimens = { path = "../../.." }
+slint = { version = "1.19", default-features = false, features = ["compat-1-2", "std", "backend-winit", "renderer-software"] }
+
+[workspace]
