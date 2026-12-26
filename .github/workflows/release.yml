@@ -1,0 +1,52 @@
+name: Release
+
+# Publishes to crates.io. See docs/PUBLISHING.md.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish. Only works on a version tag; without it, everything is only checked
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  crates-io:
+    name: crates.io
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # to sign in to crates.io without a key
+    env:
+      RUSTUP_TOOLCHAIN: '1.100.1'
+      PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+      # The key is only for the first version. Later crates.io trusts this workflow.
+      HAS_KEY: ${{ secrets.CARGO_REGISTRY_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - run: cargo publish --locked --dry-run
+      - name: The tag, the version and the changelog agree
+        if: env.PUBLISH == 'true'
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "appdimens").version')
+          test "$GITHUB_REF" = "refs/tags/v$version" || { echo "::error::Run this on the tag v$version, not on $GITHUB_REF"; exit 1; }
+          grep -qE "^## ${version//./\\.} — [0-9]{4}-[0-9]{2}-[0-9]{2}$" CHANGELOG.md || { echo "::error::CHANGELOG.md has no date for $version"; exit 1; }
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+        if: env.PUBLISH == 'true' && env.HAS_KEY == 'false'
+      - run: cargo publish --locked
+        if: env.PUBLISH == 'true'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN || steps.auth.outputs.token }}
