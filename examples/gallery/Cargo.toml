@@ -1,0 +1,13 @@
+[package]
+name = "appdimens-gallery"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "An application that shows everything appdimens does."
+
+[dependencies]
+appdimens = { path = "../.." }
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
+
+[workspace]

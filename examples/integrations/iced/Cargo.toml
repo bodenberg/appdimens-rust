@@ -1,0 +1,12 @@
+[package]
+name = "appdimens-with-iced"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+appdimens = { path = "../../.." }
+iced = { version = "0.14", default-features = false, features = ["tiny-skia", "x11", "wayland", "thread-pool"] }
+
+[workspace]
