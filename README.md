@@ -146,7 +146,7 @@ On a microcontroller: `default-features = false, features = ["libm"]`.
 
 ## Precision and speed
 
-- All 15,347 cases of the [shared conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance) pass, with
+- All 15,360 cases of the [shared conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance) pass, with
   the standard library and with `libm`.
 - `sdp(16.0)` takes about 0.6 ns, a value of a custom strategy 0.7 ns, and a new `Dimens` for a new window 0.2 µs
   (x86-64 cloud machine). Run `cargo bench` on yours.
