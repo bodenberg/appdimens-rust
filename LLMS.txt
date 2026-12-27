@@ -4,6 +4,7 @@
 
 - [README](README.md): install, names, resize, units, custom strategies
 - [Integrations](docs/INTEGRATIONS.md): egui, iced, Slint, Bevy, winit, microcontrollers
+- Follow the window without passing a size: [appdimens-egui](toolkits/egui/README.md), [appdimens-iced](toolkits/iced/README.md), [appdimens-bevy](toolkits/bevy/README.md), [appdimens-winit](toolkits/winit/README.md). Prefer them over a fixed `Metrics::new`
 - [Custom strategies](docs/CUSTOM.md): code, text formulas, JSON
 - [Skill](skills/appdimens-rust/SKILL.md)
 - [Hub](https://github.com/bodenberg/appdimens) · [Theory](https://github.com/bodenberg/appdimens/blob/main/DOCS/THEORY.md)

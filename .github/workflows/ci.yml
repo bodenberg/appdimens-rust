@@ -100,20 +100,28 @@ jobs:
       - run: python3 hub/conformance/run.py -- target/release/appdimens-conformance
 
   examples:
-    name: Example (${{ matrix.example }})
+    name: Toolkit (${{ matrix.folder }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        example: [gallery, integrations/iced, integrations/slint, integrations/bevy]
+        folder:
+          - toolkits/egui
+          - toolkits/iced
+          - toolkits/bevy
+          - toolkits/winit
+          - examples/gallery
+          - examples/integrations/iced
+          - examples/integrations/slint
+          - examples/integrations/bevy
     defaults:
-      run: { working-directory: 'examples/${{ matrix.example }}' }
+      run: { working-directory: '${{ matrix.folder }}' }
     steps:
       - uses: actions/checkout@v7
       - run: rustup toolchain install ${{ env.RUSTUP_TOOLCHAIN }} --profile minimal --component rustfmt,clippy
       - uses: Swatinem/rust-cache@v2
-        with: { workspaces: 'examples/${{ matrix.example }}' }
+        with: { workspaces: '${{ matrix.folder }}' }
       - run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev libudev-dev libasound2-dev libfontconfig-dev

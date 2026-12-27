@@ -1,0 +1,25 @@
+[package]
+name = "appdimens-bevy"
+version = "0.1.0"
+edition = "2021"
+description = "Sizes that follow the window of Bevy by themselves, as a resource."
+authors = ["Jean Bodenberg"]
+license = "Apache-2.0"
+repository = "https://github.com/bodenberg/appdimens-rust"
+documentation = "https://docs.rs/appdimens-bevy"
+readme = "README.md"
+keywords = ["appdimens", "responsive", "bevy", "gui", "layout"]
+categories = ["gui"]
+include = ["src/**", "README.md", "LICENSE"]
+
+[dependencies]
+appdimens = { version = "3.3.0", path = "../.." }
+bevy_app = { version = "0.20", default-features = false, features = ["std"] }
+bevy_ecs = { version = "0.20", default-features = false, features = ["std"] }
+bevy_window = { version = "0.20", default-features = false, features = ["std"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[workspace]

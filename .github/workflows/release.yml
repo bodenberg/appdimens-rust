@@ -50,3 +50,16 @@ jobs:
         if: env.PUBLISH == 'true'
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN || steps.auth.outputs.token }}
+      - name: The companion crates, when their version is new
+        if: env.PUBLISH == 'true'
+        run: |
+          for folder in toolkits/*/; do
+            read -r name version < <(cargo metadata --no-deps --format-version 1 --manifest-path "$folder/Cargo.toml" | jq -r '.packages[0] | "\(.name) \(.version)"')
+            if cargo info "$name@$version" --registry crates-io > /dev/null 2>&1; then
+              echo "$name $version is already published"
+            else
+              cargo publish --locked --no-verify --manifest-path "$folder/Cargo.toml" # the CI built and tested it
+            fi
+          done
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN || steps.auth.outputs.token }}

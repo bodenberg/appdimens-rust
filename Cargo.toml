@@ -42,4 +42,4 @@ all-features = true
 
 [workspace]
 members = ["conformance"]
-exclude = ["examples/gallery", "examples/integrations"]
+exclude = ["examples/gallery", "examples/integrations", "toolkits"]

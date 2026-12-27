@@ -250,10 +250,20 @@ name = "appdimens"
 version = "3.3.0"
 
 [[package]]
+name = "appdimens-bevy"
+version = "0.1.0"
+dependencies = [
+ "appdimens",
+ "bevy_app",
+ "bevy_ecs",
+ "bevy_window",
+]
+
+[[package]]
 name = "appdimens-with-bevy"
 version = "0.0.0"
 dependencies = [
- "appdimens",
+ "appdimens-bevy",
  "bevy",
 ]
 

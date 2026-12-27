@@ -65,10 +65,19 @@ name = "appdimens"
 version = "3.3.0"
 
 [[package]]
+name = "appdimens-iced"
+version = "0.1.0"
+dependencies = [
+ "appdimens",
+ "iced_core",
+ "iced_widget",
+]
+
+[[package]]
 name = "appdimens-with-iced"
 version = "0.0.0"
 dependencies = [
- "appdimens",
+ "appdimens-iced",
  "iced",
 ]
 

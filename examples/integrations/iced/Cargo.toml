@@ -6,7 +6,10 @@ license = "Apache-2.0"
 publish = false
 
 [dependencies]
-appdimens = { path = "../../.." }
+appdimens-iced = { path = "../../../toolkits/iced" }
 iced = { version = "0.14", default-features = false, features = ["tiny-skia", "x11", "wayland", "thread-pool"] }
+
+[dev-dependencies]
+iced = { version = "0.14", default-features = false, features = ["advanced"] }
 
 [workspace]
