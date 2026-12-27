@@ -13,7 +13,7 @@ follows it: resize, rotation, split screen, and a move to a monitor with another
 
 ```toml
 [dependencies]
-appdimens-egui = { git = "https://github.com/bodenberg/appdimens-rust" } # or -iced, -bevy, -winit
+appdimens-egui = "0.1" # or -iced, -bevy, -winit
 ```
 
 Each crate also exports `appdimens`, so one dependency is enough. They need the Rust version of their toolkit, which can be
@@ -42,7 +42,7 @@ let padding = d.asdp_px(16.0);
 
 ```toml
 [dependencies]
-appdimens = { git = "https://github.com/bodenberg/appdimens-rust", default-features = false, features = ["libm"] }
+appdimens = { version = "3.3", default-features = false, features = ["libm"] }
 ```
 
 A panel never changes its size, and nothing on the chip can tell it, so here you write it. There is no allocation and no

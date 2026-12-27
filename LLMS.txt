@@ -1,6 +1,6 @@
 # appdimens (Rust)
 
-> AppDimens for Rust 1.82+. Responsive sizes for any toolkit (egui, iced, Slint, Bevy, winit, microcontrollers): `Dimens::new(Metrics::new(w, h)).sdp(16.0)`. No mandatory dependencies, no unsafe, `no_std` with `default-features = false, features = ["libm"]`. Crate `appdimens`, version 3.3.0, not on crates.io yet: use the git dependency.
+> AppDimens for Rust 1.82+. Responsive sizes for any toolkit (egui, iced, Slint, Bevy, winit, microcontrollers): `Dimens::new(Metrics::new(w, h)).sdp(16.0)`. No mandatory dependencies, no unsafe, `no_std` with `default-features = false, features = ["libm"]`. Crate `appdimens`, version 3.3.0: `cargo add appdimens`.
 
 - [README](README.md): install, names, resize, units, custom strategies
 - [Integrations](docs/INTEGRATIONS.md): egui, iced, Slint, Bevy, winit, microcontrollers

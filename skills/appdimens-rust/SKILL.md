@@ -5,8 +5,8 @@ description: Use for responsive sizing in Rust projects — egui, iced, Slint, B
 
 # appdimens (Rust) — workflow
 
-**Library:** crate `appdimens` 3.3.0, Rust 1.82+, no mandatory dependencies. Not on crates.io yet: use
-`appdimens = { git = "https://github.com/bodenberg/appdimens-rust" }`. Same names and math as the whole AppDimens family.
+**Library:** crate `appdimens` 3.3.0, Rust 1.82+, no mandatory dependencies. Install:
+`cargo add appdimens`. Same names and math as the whole AppDimens family.
 
 ## Steps
 
