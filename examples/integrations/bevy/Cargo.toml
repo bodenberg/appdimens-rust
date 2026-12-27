@@ -6,7 +6,7 @@ license = "Apache-2.0"
 publish = false
 
 [dependencies]
-appdimens = { path = "../../.." }
+appdimens-bevy = { path = "../../../toolkits/bevy" }
 bevy = { version = "0.20", default-features = false, features = ["2d_api", "ui_api", "default_platform", "ui_bevy_render", "default_font"] }
 
 [workspace]

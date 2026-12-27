@@ -16,8 +16,8 @@ Part of the [AppDimens family](https://github.com/bodenberg/appdimens): the same
 
 ---
 
-Works with egui, iced, Slint, Bevy, winit or any other toolkit: you tell it the size of the window, and it gives numbers
-back. It has no mandatory dependencies, no `unsafe` code and no global state, and also runs without the standard library.
+Works with egui, iced, Slint, Bevy, winit or any other toolkit: it follows the window by itself, through a small crate for
+each toolkit, or takes a size that you give. It has no mandatory dependencies, no `unsafe` code and no global state, and also runs without the standard library.
 
 ## Install
 
@@ -47,7 +47,19 @@ d.set_metrics(d.metrics().with_size(914.0, 411.0));
 # Ok::<(), appdimens::TokenError>(())
 ```
 
-Keep one `Dimens` per window. [Integrations](docs/INTEGRATIONS.md) shows where to put it in each toolkit.
+## Follow the window
+
+With a toolkit there is no size to write and no event to handle. A companion crate reads the window and follows resizing,
+rotation and a change of monitor:
+
+| Toolkit | Crate | Use |
+|---|---|---|
+| egui | [`appdimens-egui`](toolkits/egui) | `appdimens_egui::sizes(ui.ctx()).sdp(16.0)` |
+| iced | [`appdimens-iced`](toolkits/iced) | `responsive(\|d\| …)` around the view |
+| Bevy | [`appdimens-bevy`](toolkits/bevy) | `AppDimensPlugin`, then `Res<Sizes>` |
+| winit, wgpu | [`appdimens-winit`](toolkits/winit) | `sizes.on_event(&event)` |
+
+Slint and any other toolkit: [Integrations](docs/INTEGRATIONS.md).
 
 ## Names
 
@@ -176,7 +188,8 @@ Same token names and the same math on every platform — [hub](https://github.co
 ## 🇧🇷 Resumo em português
 
 **AppDimens para Rust** ajusta tamanhos (espaçamentos, fontes, ícones) ao tamanho da janela. Funciona com egui, iced,
-Slint, Bevy, winit e microcontroladores: você informa o tamanho da janela e recebe os números.
+Slint, Bevy, winit e microcontroladores: com uma crate pequena para cada toolkit, os tamanhos
+acompanham a janela sozinhos.
 
 - `Dimens::new(Metrics::new(411.0, 914.0)).sdp(16.0)` devolve 21,92. Use `sdp` para layout e `ssp` para texto. Em janelas
   que podem ser grandes, prefira `asdp` e `assp`.

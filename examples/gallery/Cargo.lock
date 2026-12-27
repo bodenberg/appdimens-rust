@@ -163,10 +163,19 @@ name = "appdimens"
 version = "3.3.0"
 
 [[package]]
+name = "appdimens-egui"
+version = "0.1.0"
+dependencies = [
+ "appdimens",
+ "egui",
+]
+
+[[package]]
 name = "appdimens-gallery"
 version = "0.0.0"
 dependencies = [
  "appdimens",
+ "appdimens-egui",
  "eframe",
 ]
 

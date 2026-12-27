@@ -8,15 +8,6 @@ use eframe::egui::{
 const DESIGN: &str = include_str!("../../strategies.json");
 const ACCENT: Color32 = Color32::from_rgb(29, 78, 216);
 
-/// All that egui needs to feed the crate: its points are logical pixels.
-fn metrics_of(ctx: &egui::Context, font_scale: f32) -> Metrics {
-    let size = ctx.content_rect().size();
-    Metrics::new(size.x, size.y)
-        .with_density(ctx.pixels_per_point())
-        .with_font_scale(font_scale)
-        .with_device(Device::Desktop)
-}
-
 fn presets() -> [(&'static str, Metrics); 6] {
     [
         ("Phone", Metrics::new(411.0, 914.0).with_density(2.625).with_ppi(420.0).with_device(Device::Phone)),
@@ -99,7 +90,8 @@ fn short(value: f32) -> String {
 
 impl Gallery {
     pub fn show(&mut self, ui: &mut Ui) {
-        self.own.set_metrics(metrics_of(ui.ctx(), self.font_scale).with_multi_window(self.multi_window));
+        let window = appdimens_egui::metrics(ui.ctx());
+        self.own.set_metrics(window.with_font_scale(self.font_scale).with_multi_window(self.multi_window));
         let d = self.own.clone();
         self.style(ui, &d);
 

@@ -10,10 +10,12 @@ description: Use for responsive sizing in Rust projects — egui, iced, Slint, B
 
 ## Steps
 
-1. Find where the project learns the size of the window. Build one `Dimens` there, from **logical** pixels:
+1. Never write a fixed window size. Use the companion crate of the toolkit (same git address), which follows the window:
+   `appdimens-egui` (`appdimens_egui::sizes(ui.ctx())`), `appdimens-iced` (`responsive(|d| …)` around the view),
+   `appdimens-bevy` (`AppDimensPlugin`, `Res<Sizes>`), `appdimens-winit` (`WindowSizes::new(&window)`, `on_event(&event)`).
+2. Without a companion (Slint, others), build one `Dimens` where the project learns the size, from **logical** pixels:
    `Dimens::new(Metrics::new(w, h).with_density(scale_factor))`, or `Metrics::from_pixels(w, h, scale_factor)` from
-   physical ones. Keep it in the state of the app, not in a global.
-2. On resize and on a change of scale factor, call `set_metrics`.
+   physical ones. Keep it in the state of the app, and call `set_metrics` on resize and on a change of scale factor.
 3. Replace fixed sizes. Spacing `d.sdp(16.0)`, text `d.ssp(14.0)`. For windows that can be large (desktop, TV) prefer
    `asdp` / `assp`. For games that must fit on the screen, `ftsdp` / `ftssp`.
 4. Toolkits in logical pixels (egui, iced, Slint, Bevy UI) take the plain names. Physical pixels (winit, wgpu, embedded

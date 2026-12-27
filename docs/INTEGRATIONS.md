@@ -1,34 +1,37 @@
 # Integrations
 
-The crate knows nothing about windows, so it works with any toolkit. The recipe is always the same:
+The window has a size, so your app should not write one. For the toolkits below a small companion crate reads the window and
+follows it: resize, rotation, split screen, and a move to a monitor with another scale factor.
 
-1. Build a `Dimens` from the size of the window, in **logical** pixels, and its scale factor.
-2. Change it when the window is resized or moves to another screen.
-3. Pass the `dp` and `sp` names to toolkits that work in logical pixels, and the `_px` names to those that work in
-   physical pixels. Never both: the size would be multiplied twice.
-
-| Toolkit | Works in | Where the size comes from | Example |
+| Toolkit | Crate | You write | Example |
 |---|---|---|---|
-| egui | logical | `ctx.content_rect()` in each frame | [gallery](../examples/gallery) |
-| iced | logical | `window::resize_events()` | [iced](../examples/integrations/iced/src/main.rs) |
-| Slint | logical | `changed width` and `changed height` of the window | [slint](../examples/integrations/slint/src/main.rs) |
-| Bevy | logical (`Val::Px`) | the `Window` component | [bevy](../examples/integrations/bevy/src/main.rs) |
-| winit, wgpu, softbuffer | physical | `WindowEvent::Resized` and `ScaleFactorChanged` | below |
-| embedded-graphics, displays | physical | known when you compile | below |
+| egui, eframe | [`appdimens-egui`](../toolkits/egui) | `let d = appdimens_egui::sizes(ui.ctx());` | [gallery](../examples/gallery) |
+| iced | [`appdimens-iced`](../toolkits/iced) | `responsive(\|d\| …)` around the view | [iced](../examples/integrations/iced/src/main.rs) |
+| Bevy | [`appdimens-bevy`](../toolkits/bevy) | `AppDimensPlugin`, and `Res<Sizes>` in a system | [bevy](../examples/integrations/bevy/src/main.rs) |
+| winit, wgpu, softbuffer, glutin | [`appdimens-winit`](../toolkits/winit) | `sizes.on_event(&event)` in `window_event` | [README](../toolkits/winit) |
+| Slint | none: two lines in the `.slint` file | `changed width` and `changed height` | [slint](../examples/integrations/slint/src/main.rs) |
 
-```bash
-cd examples/integrations/iced   # or slint, or bevy
-cargo run
+```toml
+[dependencies]
+appdimens-egui = { git = "https://github.com/bodenberg/appdimens-rust" } # or -iced, -bevy, -winit
 ```
 
-If the toolkit has a zoom of its own, such as the one of egui, choose one of the two. Two scales multiply.
+Each crate also exports `appdimens`, so one dependency is enough. They need the Rust version of their toolkit, which can be
+newer than the 1.82 of `appdimens`.
 
-## winit, wgpu and other physical pixels
+egui, iced, Slint and Bevy work in **logical** pixels: use the plain names. winit and what draws on it work in **physical**
+pixels: use the `_px` names. Never both, or the size is multiplied twice. If the toolkit has a zoom of its own, such as the
+one of egui, choose one of the two.
+
+## Any other toolkit
+
+`appdimens` itself knows nothing about windows, so it works everywhere. Make one `Dimens` per window, and change it in the
+event of the toolkit for a new size or scale factor:
 
 ```rust
 use appdimens::{Dimens, Metrics};
 
-// In `WindowEvent::Resized(size)`, with `window.scale_factor()`:
+// The size in physical pixels and the scale factor, both from the event.
 let (width, height, scale_factor) = (1080, 2400, 2.625_f64);
 let d = Dimens::new(Metrics::from_pixels(width, height, scale_factor as f32));
 let padding = d.asdp_px(16.0);
@@ -42,7 +45,8 @@ let padding = d.asdp_px(16.0);
 appdimens = { git = "https://github.com/bodenberg/appdimens-rust", default-features = false, features = ["libm"] }
 ```
 
-There is no allocation and no global state. For a panel of 480 × 320 pixels of about 190 ppi seen from close by:
+A panel never changes its size, and nothing on the chip can tell it, so here you write it. There is no allocation and no
+global state. For a panel of 480 × 320 pixels of about 190 ppi seen from close by:
 
 ```rust
 use appdimens::{Dimens, Metrics};
