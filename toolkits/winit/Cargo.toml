@@ -12,12 +12,15 @@ keywords = ["appdimens", "responsive", "winit", "gui", "layout"]
 categories = ["gui"]
 include = ["src/**", "README.md", "LICENSE"]
 
+[features]
+# winit does not build on Linux without a window system. An app that picks its own turns this off.
+default = ["x11", "wayland"]
+x11 = ["winit/x11"]
+wayland = ["winit/wayland", "winit/wayland-dlopen"]
+
 [dependencies]
 appdimens = { version = "3.3.0", path = "../.." }
 winit = { version = "0.30", default-features = false }
-
-[dev-dependencies]
-winit = { version = "0.30", features = ["x11", "wayland", "wayland-dlopen", "rwh_06"] }
 
 [lints.rust]
 missing_docs = "warn"

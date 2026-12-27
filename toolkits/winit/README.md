@@ -29,3 +29,6 @@ impl State {
 ```
 
 `WindowSizes` has every method of `Dimens`. Keep one per window.
+
+On Linux it builds winit with X11 and Wayland. If your app picks only one, write
+`appdimens-winit = { version = "0.1", default-features = false }` and choose the features in your own `winit`.
