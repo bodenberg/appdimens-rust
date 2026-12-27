@@ -10,4 +10,4 @@ First version. The number follows the rest of the family.
 - Follows the window by itself in egui, iced, Bevy and winit, with the crates `appdimens-egui`, `appdimens-iced`,
   `appdimens-bevy` and `appdimens-winit` 0.1.0.
 - Runs without the standard library and without an allocator.
-- Passes the 15,347 cases of the shared conformance kit.
+- Passes the 15,360 cases of the shared conformance kit.
