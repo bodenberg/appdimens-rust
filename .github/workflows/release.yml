@@ -46,8 +46,15 @@ jobs:
       - uses: rust-lang/crates-io-auth-action@v1
         id: auth
         if: env.PUBLISH == 'true' && env.HAS_KEY == 'false'
-      - run: cargo publish --locked
+      - name: The crate, when its version is new
         if: env.PUBLISH == 'true'
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "appdimens").version')
+          if cargo info "appdimens@$version" --registry crates-io > /dev/null 2>&1; then
+            echo "appdimens $version is already published"
+          else
+            cargo publish --locked
+          fi
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN || steps.auth.outputs.token }}
       - name: The companion crates, when their version is new

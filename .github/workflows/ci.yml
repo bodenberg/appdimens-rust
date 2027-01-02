@@ -20,7 +20,7 @@ env:
   CARGO_PROFILE_DEV_DEBUG: 0
   # Kept fixed so that a new release never breaks this repository by surprise. Raise them on purpose.
   RUSTUP_TOOLCHAIN: '1.100.1'
-  HUB_COMMIT: 43a87b7820289c329a9de05d85bc22d42d935af9
+  HUB_COMMIT: 03f77c8c90c13ecf60a750c9280b9bada4fd927b
 
 jobs:
   test:
