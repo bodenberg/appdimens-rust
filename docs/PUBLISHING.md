@@ -1,8 +1,8 @@
 # Publishing
 
-Publishing is a decision of the owner of the project.
+Nothing is published yet. Publishing is a decision of the owner of the project.
 
-## A version from Git
+## Before the crate is published
 
 ```toml
 [dependencies]
@@ -35,9 +35,9 @@ revoke the token: the workflow uses the secret while it exists.
 ## Each release
 
 1. In a pull request, raise the version in `Cargo.toml`, run `cargo check` to update `Cargo.lock`, and give the version
-   its date in `CHANGELOG.md`.
+   its date in `CHANGELOG.md`. In the first one, also change the install sections of the README, of
+   `docs/INTEGRATIONS.md`, of `LLMS.txt` and of the skill to `cargo add appdimens`.
 2. Merge it with the CI green, and create the tag `v<version>` on `main`.
 
-A published version cannot be replaced. If a release stops halfway, run the workflow again on the tag: it skips what is
-already on crates.io, which limits how many new crates an account may add in a short time. The documentation appears at <https://docs.rs/appdimens> by itself some minutes
+A published version cannot be replaced. The documentation appears at <https://docs.rs/appdimens> by itself some minutes
 later.

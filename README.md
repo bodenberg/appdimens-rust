@@ -23,10 +23,10 @@ each toolkit, or takes a size that you give. It has no mandatory dependencies, n
 
 ```toml
 [dependencies]
-appdimens = "3.3"
+appdimens = { git = "https://github.com/bodenberg/appdimens-rust" }
 ```
 
-Rust 1.82 or later.
+Rust 1.82 or later. The crate is not on crates.io yet ([publishing](docs/PUBLISHING.md)).
 
 ## Use
 
@@ -199,7 +199,7 @@ acompanham a janela sozinhos.
   plataformas.
 - Não tem dependências obrigatórias, código `unsafe` nem estado global, e roda sem a biblioteca padrão.
 
-Instale com `cargo add appdimens`. Para ver tudo funcionando, entre em
+Ainda não está no crates.io: instale pelo Git, como em [Install](#install). Para ver tudo funcionando, entre em
 `examples/gallery` e rode `cargo run`.
 
 ## Author
